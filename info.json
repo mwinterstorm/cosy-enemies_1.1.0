@@ -1,0 +1,12 @@
+{
+  "name": "cosy-enemies",
+  "version": "1.1.0",
+  "title": "Cosy Enemies",
+  "author": "Mark White-Robinson",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1",
+    "? space-age"
+  ],
+  "description": "Makes enemy progression calmer and base-driven by removing or reducing time-based evolution, capping attack wave group sizes, slowing nest expansion, and enforcing research-gated evolution ceilings across all surfaces."
+}
