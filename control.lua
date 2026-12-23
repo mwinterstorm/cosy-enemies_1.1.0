@@ -163,6 +163,13 @@ local function print_setup_notice(message)
   log(message)
 end
 
+local function surface_display_name(surface)
+  if surface.planet then
+    return surface.planet.prototype.localised_name
+  end
+  return surface.localised_name or surface.name
+end
+
 local function clamp_all_surfaces(report)
   local enemy_force = game.forces["enemy"]
   if not enemy_force then
@@ -182,7 +189,7 @@ local function clamp_all_surfaces(report)
       if report then
         print_setup_notice({
           "cosy-enemies-message.setup-reduced",
-          surface.name,
+          surface_display_name(surface),
           string.format("%.1f", previous * 100),
           string.format("%.1f", surface_cap * 100)
         })
@@ -190,7 +197,7 @@ local function clamp_all_surfaces(report)
     elseif report and (surface.planet or surface.name == "nauvis" or previous > 0) then
       print_setup_notice({
         "cosy-enemies-message.setup-within-cap",
-        surface.name,
+        surface_display_name(surface),
         string.format("%.1f", previous * 100),
         string.format("%.1f", surface_cap * 100)
       })
@@ -207,11 +214,11 @@ local function update_evo_cap(notify, report)
 
   if notify and old_cap ~= nil and get_setting("cse-notify-cap-change") then
     if math.abs(new_cap - old_cap) >= NOTIFY_THRESHOLD then
-      game.print(string.format(
-        "[Cosy Enemies] Evolution cap changed: %.1f%% -> %.1f%%",
-        old_cap * 100,
-        new_cap * 100
-      ))
+      game.print({
+        "cosy-enemies-message.cap-changed",
+        string.format("%.2f", old_cap * 100),
+        string.format("%.2f", new_cap * 100)
+      })
     end
   end
 end
@@ -302,7 +309,7 @@ local function print_evo_cap(out)
     local surface_cap = get_surface_cap(surface, base_cap)
     out({
       "cosy-enemies-message.surface-cap",
-      name,
+      surface_display_name(surface),
       string.format("%.1f", evo * 100),
       string.format("%.1f", surface_cap * 100)
     })

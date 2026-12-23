@@ -8,5 +8,5 @@
     "base >= 2.1",
     "? space-age"
   ],
-  "description": "Makes enemy progression calmer and base-driven by removing or reducing time-based evolution, capping attack wave group sizes, slowing nest expansion, and enforcing research-gated evolution ceilings across all surfaces."
+  "description": "Build at your own pace with enemies enabled. By default, time alone does not raise evolution. Research raises the cap, attack groups are smaller, and nests expand more slowly. Includes nest tier limits for Nauvis and Gleba."
 }
